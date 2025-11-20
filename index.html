@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Disha Parmar — Portfolio</title>
+
+<style>
+  body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    color:white;
+    scroll-behavior:smooth;
+    overflow-x:hidden;
+
+    /* Floating particles background gradient */
+    background: radial-gradient(circle at 20% 30%, #5a00ff, #2c0052, #0a0018);
+  }
+
+  /* Floating glowing particles container */
+  .particles{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:-1;
+  }
+
+  /* Individual floating particle */
+  .particle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#ffffffaa;
+    filter:blur(2px);
+    box-shadow:0 0 10px #ffffffcc;
+    animation: floatUp 12s linear infinite;
+  }
+
+  /* Animation movement */
+  @keyframes floatUp{
+    0%{ transform:translateY(0) scale(1); opacity:1; }
+    100%{ transform:translateY(-800px) scale(1.5); opacity:0; }
+  }
+
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    background:rgba(30,30,60,0.6);
+    backdrop-filter:blur(10px);
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 0 20px #6481d1;
+    z-index:10;
+    animation: fadeIn 1.5s ease;
+  }
+
+  nav a{
+    color:white;
+    margin:0 12px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+  }
+  nav a:hover{
+    color:#ffbad4;
+    transform:scale(1.2);
+  }
+
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(-20px);} 
+    to{opacity:1; transform:translateY(0);} 
+  }
+
+  .section{
+    padding:120px 30px;
+    text-align:center;
+    animation: slide 1.5s ease;
+  }
+
+  @keyframes slide{
+    from{opacity:0; transform:translateY(40px);} 
+    to{opacity:1; transform:translateY(0);} 
+  }
+
+  .title{
+    font-size:45px;
+    font-weight:900;
+    color:#b4c8ff;
+    text-shadow:0 0 20px #6b89ff;
+    animation: glow 3s infinite alternate;
+  }
+  @keyframes glow{
+    0%{text-shadow:0 0 10px #6b89ff;} 
+    100%{text-shadow:0 0 25px #9fb6ff;} 
+  }
+
+  .subtitle{ font-size:22px; color:#ffd6f2; }
+
+  .pill{
+    display:inline-block;
+    margin:5px;
+    padding:10px 20px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.1);
+    border:1px solid #9fb6ff;
+    transition:0.3s;
+  }
+  .pill:hover{
+    transform:scale(1.15);
+    background:#ffbad4;
+    color:black;
+    box-shadow:0 0 15px #ffbad4;
+  }
+
+  .about-box{
+    max-width:900px;
+    margin:auto;
+    background:rgba(255,255,255,0.07);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:20px;
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+    border:1px solid #526dff;
+    box-shadow:0 0 20px #526dff80;
+  }
+
+  .about-box img{
+    width:200px;
+    height:200px;
+    object-fit:cover;
+    border-radius:50%;
+    box-shadow:0 0 25px #889fff;
+    border:3px solid #a9baff;
+    transition:0.4s;
+  }
+  .about-box img:hover{
+    transform:scale(1.1) rotate(2deg);
+  }
+
+  .projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    max-width:1000px;
+    margin:auto;
+  }
+
+  .card{
+    background:rgba(255,255,255,0.08);
+    padding:25px;
+    border-radius:18px;
+    border:1px solid #6b89ff;
+    transition:0.4s;
+  }
+  .card:hover{
+    transform:translateY(-10px) scale(1.05);
+    box-shadow:0 0 30px #889fff;
+  }
+
+  .contact-box{
+    max-width:500px;
+    margin:auto;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.07);
+    border:1px solid #6b89ff;
+    box-shadow:0 0 20px #6b89ff80;
+  }
+
+  input,textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #889fff;
+    background:#0f1628;
+    color:white;
+    transition:0.3s;
+  }
+  input:hover, textarea:hover{
+    border-color:#ffbad4;
+    box-shadow:0 0 10px #ffbad4;
+  }
+
+  button{
+    background:#889fff;
+    border:none;
+    padding:12px 20px;
+    color:black;
+    font-size:16px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+  }
+  button:hover{
+    background:#ffbad4;
+    transform:scale(1.1);
+    box-shadow:0 0 15px #ffbad4;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Floating particles -->
+<div class="particles"></div>
+
+<script>
+for(let i=0; i<40; i++){
+  let p = document.createElement("div");
+  p.classList.add("particle");
+
+  p.style.left = Math.random()*100 + "vw";
+  p.style.top = Math.random()*100 + "vh";
+  p.style.animationDuration = 8 + Math.random()*10 + "s";
+  p.style.opacity = 0.3 + Math.random()*0.7;
+
+  document.querySelector(".particles").appendChild(p);
+}
+</script>
+
+
+
+
+<header>
+  <div><b>Disha Parmar</b></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home" class="section">
+  <div class="title">Welcome to my portfolio</div>
+  <div class="subtitle">I am <b>Disha Parmar</b></div>
+
+  <div style="margin-top:20px">
+    <span class="pill">Software Developer</span>
+    <span class="pill">Creative Developer</span>
+    <span class="pill">UI Designer</span>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <h1>About Me</h1>
+  <div class="about-box">
+    <img src="img/img1.jpg" alt=" ">
+
+    <div class="about-text">
+      <p>Hi! I'm <b>Disha Parmar</b>, a creative and passionate developer.</p>
+      <p>I build glowing, animated, modern UI designs using HTML & CSS.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <h1>Projects</h1>
+
+  <div class="projects">
+    <div class="card">
+      <h3>Portfolio Website</h3>
+      <p>Fully animated portfolio with glowing effects.</p>
+    </div>
+    <div class="card">
+      <h3>UI Components Set</h3>
+      <p>Stylish buttons, cards, and glowing elements.</p>
+    </div>
+    <div class="card">
+      <h3>Landing Page Design</h3>
+      <p>Smooth animations & floating visuals.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <h1>Contact Me</h1>
+
+  <div class="contact-box">
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <input type="Phone No" placeholder="Your Phone Number">
+    <textarea rows="5" placeholder="Your Message"></textarea>
+    <button>Send Message</button>
+  </div>
+</section>
+
+<footer style="background:rgba(0,0,0,0.3); padding:30px; text-align:center; margin-top:50px;">
+  <a href="#" style="margin:0 10px;"><img src="https://img.icons8.com/ios-filled/50/ffffff/instagram-new.png" width="35"></a>
+  <a href="#" style="margin:0 10px;"><img src="https://img.icons8.com/ios-filled/50/ffffff/twitter.png" width="35"></a>
+  <a href="#" style="margin:0 10px;"><img src="https://img.icons8.com/ios-filled/50/ffffff/facebook.png" width="35"></a>
+  <a href="#" style="margin:0 10px;"><img src="https://img.icons8.com/ios-filled/50/ffffff/youtube-play.png" width="35"></a>
+</footer>
+
+</body>
+</html>
